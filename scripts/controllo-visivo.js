@@ -20,6 +20,7 @@ const DATI = {
     p2: { data: '2026-11-27', mese: '2026-11', orario: '14:00', importo: 210, partita: 'Sinner - Alcaraz', sport: 'tennis', competizione: 'ATP Finals', stato: 'confermata' },
     p3: { data: '2026-11-26', mese: '2026-11', orario: '20:30', importo: 140, partita: 'Olimpia Milano - Virtus Bologna', sport: 'basket', competizione: 'LBA', stato: 'da confermare' },
     p4: { data: '2026-11-25', mese: '2026-11', orario: '20:30', importo: 140, partita: 'Trento - Perugia', sport: 'volley', competizione: 'SuperLega', stato: 'fatta' },
+    p5: { data: '2026-11-24', mese: '2026-11', orario: '15:00', importo: 140, partita: 'Al Ahly SC - Zhetysu VC', sport: 'Calcio', competizione: 'Beach Elite', stato: 'da confermare' },
   },
   presidi: {
     a1: { data: '2026-11-29', evento: 'Serie A', inizio: '10:30', fine: '22:45', ore: 12.25, stato: 'confermata' },
@@ -119,7 +120,8 @@ function simili(a, b) {
       });
       await page.waitForTimeout(400);
       const m = await page.evaluate(misura);
-      if (m.schede !== 4) errori.push(`${etichetta}: attese 4 schede, trovate ${m.schede}`);
+      const attese = vista === 'tgi' ? 5 : 4;
+      if (m.schede !== attese) errori.push(`${etichetta}: attese ${attese} schede, trovate ${m.schede}`);
       if (m.overflow > 0) errori.push(`${etichetta}: scorrimento orizzontale di ${m.overflow}px`);
       m.righe.forEach(r => errori.push(`${etichetta}: riga lunga dentro la scheda (almeno metà scheda) (${r})`));
       m.piccoli.forEach(r => errori.push(`${etichetta}: ${r}`));

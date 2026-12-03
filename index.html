@@ -63,7 +63,7 @@ h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;letter-spacing:.01e
 h1{font-size:26px;line-height:1.05;text-transform:uppercase}
 .sub{color:var(--ink-2);font-size:12.5px}
 .cline input[aria-label="Giornata"]{width:auto;min-width:0;max-width:100%;field-sizing:content;margin-left:-2px;padding:5px 2px 5px 1px;font-weight:700;color:var(--ink)}
-.cline input[aria-label="Competizione"]{width:auto;min-width:0;max-width:100%;field-sizing:content;margin-left:-1px;padding:5px 2px 5px 0;font-size:inherit;font-weight:inherit;color:var(--ink-2)}
+.cline [aria-label="Competizione"]{width:auto;min-width:0;max-width:100%;field-sizing:content;margin-left:-1px;padding:5px 2px 5px 0;font-size:inherit;font-weight:inherit;color:var(--ink-2)}
 .ver{font-size:11px;color:var(--ink-2);opacity:.6;text-align:center;margin:20px 0 96px}
 .season{display:flex;align-items:center;gap:4px;margin-left:auto}
 .season b{font-family:var(--display);font-size:17px;min-width:92px;text-align:center}
@@ -124,10 +124,10 @@ td{padding:2px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:var(--surface-2)}
 .num{text-align:right}
-input{font-family:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid transparent;
+input,textarea{font-family:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid transparent;
   border-radius:6px;padding:5px 6px;width:100%;min-width:0}
-input:hover{border-color:var(--line)}
-input:focus{outline:none;border-color:var(--tgi);background:var(--bg);
+input:hover,textarea:hover{border-color:var(--line)}
+input:focus,textarea:focus{outline:none;border-color:var(--tgi);background:var(--bg);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--tgi) 22%,transparent)}
 .p-aud input:focus{border-color:var(--audio);box-shadow:0 0 0 3px color-mix(in srgb,var(--audio) 22%,transparent)}
 input[type=date],input[type=time]{font-variant-numeric:tabular-nums}
@@ -326,7 +326,8 @@ body[data-view="tgi"] .only-aud, body[data-view="aud"] .only-tgi{display:none!im
 .card .del{position:absolute;top:14px;right:10px}
 .cleft{grid-column:1;grid-row:1;align-self:start;display:flex;flex-direction:column;gap:6px;min-width:0}
 .cleft .cline{margin:0;justify-content:center;text-align:center}
-.cleft .cline input[aria-label="Competizione"]{color:var(--ink);text-align:center;font-weight:600}
+.cleft .cline [aria-label="Competizione"]{color:var(--ink);text-align:center;font-weight:600}
+.cleft .cline textarea{display:block;width:100%;max-width:100%;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:normal;line-height:1.25;margin:0;padding:3px 1px;height:auto;field-sizing:fixed}
 @media (max-width:620px){
   .card{grid-template-columns:64px minmax(0,1fr);gap:0 13px;padding:14px 40px 14px 14px}
   .dtile{width:64px;border-radius:14px;padding:7px 0 6px}
@@ -550,7 +551,7 @@ body[data-view="recap"] .tile.t-main .big{color:var(--board-ink)}
 .card.st-dc .dtile{box-shadow:0 0 0 2px var(--stamp-dc)}
 .dtile .nd{color:var(--ink-2)}
 .ctitle input{font-family:var(--display);font-size:23px;letter-spacing:.02em}
-.cleft .cline input[aria-label="Competizione"]{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.cleft .cline [aria-label="Competizione"]{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 .cline input[type=time]{font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:.02em}
 .cline .bloc{background:var(--lime);color:#06120c;padding:0 7px;border-radius:3px;font-family:var(--display);font-weight:700;font-style:normal}
 :root:not([data-theme="dark"]) .cline .bloc{color:#fff}
@@ -590,7 +591,7 @@ body[data-view="recap"] .tile.t-main .big{color:var(--board-ink)}
 :root[data-theme="dark"] .btn.primary{color:#06120c}
 .tabbar{background:color-mix(in srgb,var(--bg) 88%,transparent);border-top-color:var(--glass-line)}
 .pfoot{background:var(--glass);border:1px solid var(--glass-line);border-radius:14px;margin-top:14px}
-.cleft .cline input[aria-label="Competizione"]{font-size:11px;letter-spacing:0}
+.cleft .cline [aria-label="Competizione"]{font-size:11px;letter-spacing:0}
 .cline input[type=time]{font-size:15px}
 .p-aud .pill,.p-aud .pill input{font-size:26px}
 .p-aud .cline{gap:0 4px;flex-wrap:nowrap}.p-aud .cline .sep{display:none}.p-aud .cline input[type=time]{font-size:14px;min-width:0}
@@ -674,7 +675,7 @@ html body{background-image:linear-gradient(180deg,#1c2535 0,#141b26 420px)}
 .tema .ic-sole{display:none}
 :root[data-theme="dark"] .tema .ic-sole{display:block}:root[data-theme="dark"] .tema .ic-luna{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tema .ic-sole{display:block}:root:not([data-theme="light"]) .tema .ic-luna{display:none}}
-/* ---- cp-v83: RIEPILOGO con tre colori ben distinti (TGI salvia, Presidi azzurro, Fisso ambra) ---- */
+/* ---- cp-v84: RIEPILOGO con tre colori ben distinti (TGI salvia, Presidi azzurro, Fisso ambra) ---- */
 :root{--r-tgi:#2f7a3e;--r-aud:#1f6fb8;--r-fix:#b87400;--r-alt:#8a8f98}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--r-tgi:#a9c79a;--r-aud:#6aaef0;--r-fix:#f0b44c;--r-alt:#8a93a3}}
 :root[data-theme="dark"]{--r-tgi:#a9c79a;--r-aud:#6aaef0;--r-fix:#f0b44c;--r-alt:#8a93a3}
@@ -1060,6 +1061,25 @@ function mkInput(attrs,cls,val,onchange){
   i.addEventListener("change",onchange);
   return i;
 }
+/* campo di testo che va a capo tra le parole (textarea alta quanto il testo); Invio conferma invece di andare a capo */
+function mkTesto(attrs,val,onchange){
+  var t=document.createElement("textarea");
+  for(var k in attrs)t.setAttribute(k,attrs[k]);
+  t.rows=1;t.value=val==null?"":val;
+  if(!S.canWrite)t.readOnly=true;
+  t.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();t.blur()}});
+  t.addEventListener("input",function(){t.value=t.value.replace(/\s*\n\s*/g," ");altezzaTesto(t)});
+  t.addEventListener("change",onchange);
+  return t;
+}
+/* altezza = testo su più righe; se una parola sola è più larga della colonna, riduce il carattere (min 8px) invece di spezzarla */
+function altezzaTesto(t){
+  t.style.fontSize="";
+  var fs=parseFloat(getComputedStyle(t).fontSize);
+  while(t.scrollWidth>t.clientWidth+1&&fs>8){fs-=.5;t.style.fontSize=fs+"px"}
+  t.style.height="auto";if(t.scrollHeight)t.style.height=t.scrollHeight+"px";
+}
+function altezzaTesti(){[].forEach.call(document.querySelectorAll(".cleft textarea"),altezzaTesto)}
 /* date in formato gg/mm/aa, con calendario a fianco */
 function ggmmaa(iso){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||"");return m?m[3]+"/"+m[2]+"/"+m[1].slice(2):""}
 function daGgmmaa(t){
@@ -1177,7 +1197,8 @@ function renderTgi(){
     /* competizione sotto il box del giorno (colonna sinistra); giornata nella scheda come prima */
     var comp=document.createElement("div");comp.className="cline";
     var compT=d.competizione?competizioneUniforme(d.competizione):(/^\d+$/.test(String(d.giornata||"").trim())&&(+d.importo||0)!==210?"Serie A":"");
-    comp.appendChild(mkInput({type:"text",id:"p-c-"+r.id,placeholder:"Competizione","aria-label":"Competizione"},null,compT,function(){d.competizione=competizioneUniforme(this.value);salva("partite",r.id,d);}));
+    /* competizione su più righe se non sta nella colonna (es. "BEACH / ELITE"), senza tagliare le parole */
+    comp.appendChild(mkTesto({id:"p-c-"+r.id,placeholder:"Competizione","aria-label":"Competizione"},compT,function(){d.competizione=competizioneUniforme(this.value);salva("partite",r.id,d);}));
     /* data e competizione in una sola colonna sinistra, così la competizione sta subito sotto la data */
     var left=document.createElement("div");left.className="cleft";
     k.card.insertBefore(left,k.body);
@@ -1221,7 +1242,7 @@ function renderTgi(){
     body.appendChild(k.card);
   });
   el("tgiTot").textContent=money(totaleTgi(S.mese));
-  adattaNomiPartita();
+  adattaNomiPartita();altezzaTesti();
 }
 
 /* nomi partita: se un nome lungo non sta nella riga, abbassa solo quella scritta quanto basta (min 14px) */
@@ -1242,8 +1263,8 @@ function adattaNomiPartita(){
     if(w>spazio)i.style.fontSize=Math.max(14,Math.floor(fs*spazio/w*2)/2)+"px";
   });
 }
-window.addEventListener("resize",function(){adattaNomiPartita()});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){adattaNomiPartita()});
+window.addEventListener("resize",function(){adattaNomiPartita();altezzaTesti()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){adattaNomiPartita();altezzaTesti()});
 
 function renderAud(){
   var body=el("audBody");body.textContent="";
@@ -1831,7 +1852,7 @@ function dataIt(t){
 var ORA=/^\d{1,2}[:.]\d{2}$/;
 function oraNorm(t){var m=/^(\d{1,2})[:.](\d{2})$/.exec(String(t||"").trim());return m?pad(m[1])+":"+m[2]:""}
 /* Scrittura uniforme dei nomi: "SERIE A" -> "Serie A", "INTER" -> "Inter", "hellas verona" -> "Hellas Verona". */
-var SIGLE=["PSG","PSV","AZ","AEK","PAOK","CSKA","LASK","RB","FC","AC","AS","SS","SC","SL","BSC","AFC","OGC","SK","FK","NK","HNK","BK","IF","KRC","UEFA","FIFA","ATP","WTA","BJK","ITF","NBA","UCL","UEL","UECL"];
+var SIGLE=["PSG","PSV","AZ","AEK","PAOK","CSKA","LASK","RB","FC","AC","AS","SS","SC","SL","BSC","AFC","OGC","SK","FK","NK","HNK","BK","IF","KRC","UEFA","FIFA","ATP","WTA","BJK","ITF","NBA","UCL","UEL","UECL","VC","VK","VBC","CEV","VNL","LBA","LNP","FIVB","BVB"];
 var MINUSCOLE=["di","de","del","della","dei","e","ed","la","le","lo","da","van","von","y"];
 function parolaUniforme(w,i,lettereSole){
   var u=w.toUpperCase(),l=w.toLowerCase();
@@ -1863,7 +1884,7 @@ function competizioneUniforme(c){return nomeUniforme(c,true)}
 /* sfondo della scheda secondo lo sport: calcio (default), tennis, basket, volley. Tennis anche se importo 210 */
 function sportClasse(d,txt){
   var t=((d.sport||"")+" "+(txt||"")).toLowerCase();
-  if(/volley|pallavolo|superlega|\bcev\b|\bvnl\b/.test(t))return "volley";
+  if(/volley|pallavolo|superlega|\bcev\b|\bvnl\b|\bbeach\b/.test(t))return "volley";
   if(/basket|pallacanestro|\bnba\b|eurolega|euroleague|eurocup|\bfiba\b|\blba\b/.test(t))return "basket";
   if(/tennis|\batp\b|\bwta\b|davis|\bbjk\b|internazionali/.test(t)||(+d.importo===210&&!d.evento))return "tennis";
   return "calcio";
@@ -2362,6 +2383,6 @@ if(window.firebase&&window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey){
 })();
 </script>
 
-<script>var APP_VERSION="cp-v83";document.addEventListener("DOMContentLoaded",function(){var v=document.getElementById("verApp");if(v)v.textContent="versione "+APP_VERSION});if("serviceWorker" in navigator){var swPrimaVolta=!!navigator.serviceWorker.controller,swRicaricato=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swPrimaVolta&&!swRicaricato){swRicaricato=true;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})})}</script>
+<script>var APP_VERSION="cp-v84";document.addEventListener("DOMContentLoaded",function(){var v=document.getElementById("verApp");if(v)v.textContent="versione "+APP_VERSION});if("serviceWorker" in navigator){var swPrimaVolta=!!navigator.serviceWorker.controller,swRicaricato=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swPrimaVolta&&!swRicaricato){swRicaricato=true;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})})}</script>
 </body>
 </html>
