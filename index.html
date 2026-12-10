@@ -693,9 +693,9 @@ html body{background-image:linear-gradient(180deg,#1c2535 0,#141b26 420px)}
 body[data-view="recap"] .tile .big.acc{color:var(--ink)}
 .fixMese #fixMeseVal{color:var(--r-fix)}
 body[data-view="recap"] #addEntrata{background:var(--ink);border-color:var(--ink);color:var(--surface)}
-/* ---- cp-v85: Beach Élite, più partite sullo stesso campo nella stessa scheda ---- */
-.ctitle.altra{margin-top:2px}
-.ctitle .togli{border:0;background:transparent;color:inherit;opacity:.55;cursor:pointer;font-size:16px;line-height:1;padding:2px 4px;flex:0 0 auto}
+/* ---- cp-v86: Beach Élite, più partite sullo stesso campo nella stessa scheda ---- */
+.ctitle.altra{margin-top:2px;position:relative}
+.ctitle .togli{position:absolute;right:-30px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:inherit;opacity:.55;cursor:pointer;font-size:16px;line-height:1;padding:2px 4px;flex:0 0 auto}
 .ctitle .togli:hover{opacity:1}
 .card .aggiungi{align-self:flex-start;justify-self:start;border:1px dashed currentColor;background:transparent;color:inherit;opacity:.7;cursor:pointer;
   font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin:4px 0 2px}
@@ -1291,6 +1291,13 @@ function adattaNomiPartita(){
     var ls=parseFloat(cs.letterSpacing)||0;
     var w=misuraTesto.measureText(i.value).width+ls*i.value.length;
     if(w>spazio)i.style.fontSize=Math.max(14,Math.floor(fs*spazio/w*2)/2)+"px";
+  });
+  /* più partite nella stessa scheda (Beach Élite): tutte alla stessa dimensione, la più piccola tra quelle necessarie */
+  [].forEach.call(document.querySelectorAll("#tgiBody .card"),function(c){
+    var ii=[].slice.call(c.querySelectorAll(".ctitle.match input"));
+    if(ii.length<2)return;
+    var m=Infinity;ii.forEach(function(i){m=Math.min(m,parseFloat(i.style.fontSize||getComputedStyle(i).fontSize))});
+    ii.forEach(function(i){i.style.fontSize=m+"px"});
   });
 }
 window.addEventListener("resize",function(){adattaNomiPartita();altezzaTesti()});
@@ -2418,6 +2425,6 @@ if(window.firebase&&window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey){
 })();
 </script>
 
-<script>var APP_VERSION="cp-v85";document.addEventListener("DOMContentLoaded",function(){var v=document.getElementById("verApp");if(v)v.textContent="versione "+APP_VERSION});if("serviceWorker" in navigator){var swPrimaVolta=!!navigator.serviceWorker.controller,swRicaricato=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swPrimaVolta&&!swRicaricato){swRicaricato=true;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})})}</script>
+<script>var APP_VERSION="cp-v86";document.addEventListener("DOMContentLoaded",function(){var v=document.getElementById("verApp");if(v)v.textContent="versione "+APP_VERSION});if("serviceWorker" in navigator){var swPrimaVolta=!!navigator.serviceWorker.controller,swRicaricato=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(swPrimaVolta&&!swRicaricato){swRicaricato=true;location.reload()}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})})}</script>
 </body>
 </html>
