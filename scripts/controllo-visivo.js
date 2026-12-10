@@ -87,6 +87,8 @@ function misura() {
         out.righe.push(`scheda ${i + 1}: <${el.tagName.toLowerCase()} class="${el.className}"> largo ${Math.round(r.width)}px`);
       }
     });
+    const nomi = [...card.querySelectorAll('.ctitle.match input')].map(e => getComputedStyle(e).fontSize);
+    if (new Set(nomi).size > 1) out.piccoli.push(`scheda ${i + 1}: nomi con dimensioni diverse (${nomi.join(', ')})`);
     const t = card.querySelector('.ctitle input');
     if (t && parseFloat(getComputedStyle(t).fontSize) < 14) out.piccoli.push(`scheda ${i + 1}: nome a ${getComputedStyle(t).fontSize}`);
     out.colori.push(['.ctitle input', '.cline input[type=time]', '.cline .fine b', '.pill input', '.pill', '.hint', '.cline .gl', '.del']
